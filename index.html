@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adopt Me Values - Bere</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#0f1020;
+  color:white;
+  margin:0;
+}
+header{
+  background:#1f1f3a;
+  padding:15px;
+  text-align:center;
+  font-size:22px;
+  font-weight:bold;
+}
+.container{padding:15px;}
+input, select, button{
+  width:100%;
+  padding:10px;
+  margin:6px 0;
+  border-radius:8px;
+  border:none;
+}
+button{
+  background:#7c3aed;
+  color:white;
+  font-weight:bold;
+}
+.card{
+  background:#1f1f3a;
+  padding:10px;
+  margin:8px 0;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+Adopt Me Pet Values 🔥
+</header>
+
+<div class="container">
+
+<input type="text" id="search" placeholder="Search pet..." onkeyup="filterPets()">
+
+<select id="petSelect"></select>
+
+<select id="raritySelect">
+  <option value="Common">Common</option>
+  <option value="Uncommon">Uncommon</option>
+  <option value="Rare">Rare</option>
+  <option value="Ultra-Rare">Ultra-Rare</option>
+  <option value="Legendary">Legendary</option>
+</select>
+
+<select id="versionSelect">
+  <option value="Normal">Normal</option>
+  <option value="Ride">Ride (R)</option>
+  <option value="Fly">Fly (F)</option>
+  <option value="Neon">Neon (N)</option>
+  <option value="Mega">Mega Neon (M)</option>
+</select>
+
+<input type="number" id="valueInput" placeholder="Enter value">
+
+<button onclick="saveValue()">Save Value</button>
+
+<hr>
+
+<div id="list"></div>
+
+</div>
+
+<script>
+
+// 🔥 Lista inicial (puedes agregar TODAS aquí)
+const pets = [
+  "Dog",
+  "Cat",
+  "Buffalo",
+  "Snow Cat",
+  "Chocolate Labrador",
+  "Unicorn",
+  "Evil Unicorn",
+  "Shadow Dragon",
+  "Bat Dragon",
+  "Frost Dragon",
+  "Giraffe",
+  "Parrot",
+  "Owl",
+  "Kitsune",
+  "Cow",
+  "Elephant"
+];
+
+const petSelect = document.getElementById("petSelect");
+
+function loadPets(){
+  petSelect.innerHTML="";
+  pets.sort().forEach(p=>{
+    const opt=document.createElement("option");
+    opt.value=p;
+    opt.textContent=p;
+    petSelect.appendChild(opt);
+  });
+}
+loadPets();
+
+function saveValue(){
+  const pet=petSelect.value;
+  const rarity=document.getElementById("raritySelect").value;
+  const version=document.getElementById("versionSelect").value;
+  const value=document.getElementById("valueInput").value;
+
+  if(!value) return alert("Enter value");
+
+  const key=pet+"-"+rarity+"-"+version;
+  localStorage.setItem(key,value);
+
+  display();
+}
+
+function display(){
+  const container=document.getElementById("list");
+  container.innerHTML="";
+
+  pets.forEach(p=>{
+    ["Common","Uncommon","Rare","Ultra-Rare","Legendary"].forEach(r=>{
+      ["Normal","Ride","Fly","Neon","Mega"].forEach(v=>{
+        const key=p+"-"+r+"-"+v;
+        const val=localStorage.getItem(key);
+        if(val){
+          const div=document.createElement("div");
+          div.className="card";
+          div.innerHTML=`<h3>${p}</h3>
+                         <p>Rarity: ${r}</p>
+                         <p>Version: ${v}</p>
+                         <p>Value: ${val}</p>`;
+          container.appendChild(div);
+        }
+      });
+    });
+  });
+}
+
+display();
+
+function filterPets(){
+  const search=document.getElementById("search").value.toLowerCase();
+  petSelect.innerHTML="";
+  pets.filter(p=>p.toLowerCase().includes(search))
+      .forEach(p=>{
+        const opt=document.createElement("option");
+        opt.value=p;
+        opt.textContent=p;
+        petSelect.appendChild(opt);
+      });
+}
+
+</script>
+
+</body>
+</html>
